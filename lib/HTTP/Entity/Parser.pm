@@ -110,7 +110,7 @@ sub parse {
                 }
                 my $loaded = substr $chunk_buffer, 0, $chunk_len, '';
                 $parser->add($loaded);
-                $buffer->print($loaded);
+                $buffer->print($loaded) if $buffer;
                 $chunk_buffer =~ s/^\015\012//;
                 $length += $chunk_len;
             }
