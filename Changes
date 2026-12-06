@@ -2,6 +2,8 @@ Revision history for Perl extension HTTP-Entity-Parser
 
 {{$NEXT}}
 
+0.26 2026-12-06T12:39:55Z
+
   - Limit request bodies, multipart parts/files/fields and URL-encoded pairs
     by default; configurable limits may reject previously accepted requests.
   - Do not create temporary files for empty multipart filenames.

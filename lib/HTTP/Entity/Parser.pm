@@ -7,7 +7,7 @@ use Stream::Buffered;
 use Module::Load;
 use Carp qw/croak/;
 
-our $VERSION = "0.25";
+our $VERSION = "0.26";
 
 our $BUFFER_LENGTH = 65536;
 
