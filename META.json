@@ -4,13 +4,13 @@
       "Masahiro Nagano <kazeburo@gmail.com>"
    ],
    "dynamic_config" : 0,
-   "generated_by" : "Minilla/v3.1.10, CPAN::Meta::Converter version 2.150010",
+   "generated_by" : "Minilla/v3.3.2",
    "license" : [
       "perl_5"
    ],
    "meta-spec" : {
       "url" : "http://search.cpan.org/perldoc?CPAN::Meta::Spec",
-      "version" : 2
+      "version" : "2"
    },
    "name" : "HTTP-Entity-Parser",
    "no_index" : {
@@ -73,7 +73,7 @@
       "homepage" : "https://github.com/kazeburo/HTTP-Entity-Parser",
       "repository" : {
          "type" : "git",
-         "url" : "git://github.com/kazeburo/HTTP-Entity-Parser.git",
+         "url" : "https://github.com/kazeburo/HTTP-Entity-Parser.git",
          "web" : "https://github.com/kazeburo/HTTP-Entity-Parser"
       }
    },
@@ -88,6 +88,6 @@
       "jrubinator <jjrs.pam+github@gmail.com>",
       "moznion <moznion@gmail.com>"
    ],
-   "x_serialization_backend" : "JSON::PP version 4.04",
+   "x_serialization_backend" : "JSON::PP version 4.16",
    "x_static_install" : 1
 }
