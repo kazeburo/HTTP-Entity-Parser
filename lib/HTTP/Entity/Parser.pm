@@ -27,7 +27,7 @@ sub new {
     my $class = shift;
     my %args = (
         buffer_length => $BUFFER_LENGTH,
-        max_body_size => 64 * 1024 * 1024,
+        max_body_size => 256 * 1024 * 1024,
         @_,
     );
     for my $name (qw(buffer_length max_body_size)) {
@@ -196,7 +196,7 @@ The buffer length that HTTP::Entity::Parser reads from psgi.input. 65536 by defa
 
 =item max_body_size
 
-Maximum request body size in bytes, 64 MiB (67108864 bytes) by default.
+Maximum request body size in bytes, 256 MiB (268435456 bytes) by default.
 The limit applies to all content types and to decoded chunked bodies. An
 oversized C<CONTENT_LENGTH> is rejected before the body is read; chunked
 bodies are checked as chunks arrive. Set this option to a non-negative
@@ -218,10 +218,10 @@ parser class. If content_type does not match any registered type, HTTP::Entity::
 C<$opts> configures the registered parser. For example:
 
   $parser->register('multipart/form-data', 'HTTP::Entity::Parser::MultiPart', {
-      max_parts => 1000, max_files => 100, max_field_size => 1024 * 1024,
+      max_parts => 1000, max_files => 100, max_field_size => 5 * 1024 * 1024,
   });
   $parser->register('application/x-www-form-urlencoded', 'HTTP::Entity::Parser::UrlEncoded', {
-      max_body_size => 64 * 1024 * 1024, max_pairs => 1000,
+      max_body_size => 256 * 1024 * 1024, max_pairs => 1000,
   });
 
 See the individual parser documentation for defaults. If increasing the

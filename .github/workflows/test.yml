@@ -19,6 +19,8 @@ jobs:
       image: perl:${{ matrix.perl-version }}
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
       - name: Install Dependencies
         run: |
           curl -sL https://cpanmin.us/ | perl - -n Minilla

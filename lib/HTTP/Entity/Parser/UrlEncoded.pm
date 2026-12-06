@@ -8,7 +8,7 @@ use Carp qw/croak/;
 sub new {
     my ($class, $env, $opts) = @_;
     $opts ||= {};
-    my %limits = (max_body_size => 64 * 1024 * 1024, max_pairs => 1000);
+    my %limits = (max_body_size => 256 * 1024 * 1024, max_pairs => 1000);
     for my $name (keys %limits) {
         $limits{$name} = $opts->{$name} if exists $opts->{$name};
         croak "$name must be a non-negative integer"
@@ -65,7 +65,7 @@ argument to C<new($env, $opts)>:
 
 =item max_body_size
 
-Maximum encoded body size in bytes. Default: 64 MiB (67108864 bytes).
+Maximum encoded body size in bytes. Default: 256 MiB (268435456 bytes).
 
 =item max_pairs
 

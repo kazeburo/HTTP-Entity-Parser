@@ -60,7 +60,7 @@ sub new {
     my %limits = (
         max_parts      => 1000,
         max_files      => 100,
-        max_field_size => 1024 * 1024,
+        max_field_size => 5 * 1024 * 1024,
     );
     for my $name (keys %limits) {
         $limits{$name} = $opts->{$name} if exists $opts->{$name};
@@ -248,7 +248,7 @@ Parts with an empty filename are discarded without creating a temporary file.
 
 =item max_field_size
 
-Maximum size in bytes of each non-file field. Default: 1 MiB (1048576 bytes).
+Maximum size in bytes of each non-file field. Default: 5 MiB (5242880 bytes).
 
 =back
 

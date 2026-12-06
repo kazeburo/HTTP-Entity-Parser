@@ -42,8 +42,17 @@ is_deeply($params, ['a', 'b'], 'body at size limit is accepted');
 eval { $parser->parse(env_for('a=bc')) };
 like($@, qr/max_body_size/, 'content length over limit is rejected');
 
+{
+    package t::ReadMarker;
+    sub read { die "body read started\n" }
+}
+
 my $env = env_for('', undef, 0);
-$env->{CONTENT_LENGTH} = 64 * 1024 * 1024 + 1;
+$env->{'psgi.input'} = bless {}, 't::ReadMarker';
+$env->{CONTENT_LENGTH} = 256 * 1024 * 1024;
+eval { HTTP::Entity::Parser->new->parse($env) };
+like($@, qr/body read started/, 'default body limit permits exactly 256 MiB');
+$env->{CONTENT_LENGTH}++;
 eval { HTTP::Entity::Parser->new->parse($env) };
 like($@, qr/max_body_size/, 'default body limit is enforced before reading');
 $env->{CONTENT_LENGTH} = 'invalid';
@@ -83,6 +92,14 @@ $url = HTTP::Entity::Parser::UrlEncoded->new(undef, { max_pairs => 0 });
 $url->add('');
 eval { $url->add('a') };
 like($@, qr/max_pairs/, 'zero pairs permits an empty body only');
+{
+    my $default_url = HTTP::Entity::Parser::UrlEncoded->new;
+    my $megabyte = 'x' x (1024 * 1024);
+    my $ok = eval { $default_url->add($megabyte) for 1 .. 256; 1 };
+    ok($ok, 'default URL-encoded body limit permits exactly 256 MiB');
+    eval { $default_url->add('x') };
+    like($@, qr/max_body_size/, 'default URL-encoded body limit rejects 256 MiB plus one byte');
+}
 
 my $field = ['name="f"', 'abc'];
 my $file = ['name="f"; filename="a.txt"', 'data'];
@@ -113,7 +130,10 @@ eval { parse_multipart(multipart_body(($empty_file) x 1001)) };
 like($@, qr/max_parts/, 'default multipart part limit is enforced');
 eval { parse_multipart(multipart_body(($file) x 101)) };
 like($@, qr/max_files/, 'default multipart file limit is enforced');
-eval { parse_multipart(multipart_body(['name="f"', 'x' x (1024 * 1024 + 1)])) };
+my $large_field = 'x' x (5 * 1024 * 1024);
+($fields) = parse_multipart(multipart_body(['name="f"', $large_field]));
+is(length($fields->[1]), length($large_field), 'default field limit permits exactly 5 MiB');
+eval { parse_multipart(multipart_body(['name="f"', $large_field . 'x'])) };
 like($@, qr/max_field_size/, 'default multipart field size limit is enforced');
 
 my $failed_env = env_for(multipart_body($file, $file), 'multipart/form-data; boundary=B');
